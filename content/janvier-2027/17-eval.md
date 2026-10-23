@@ -11,6 +11,7 @@ weight = 190
 ---
 
 - L'évaluation pour le cours de CI/CD sera un projet dédié par binome
+- Date butoir de rendu : vendredi 05/02/2027 23h59 (heure de Paris)
 - **But**: Ecrire une CLI (outil en ligne de commande) qui communique avec le vehicle-server pour
   - **1.**: Créér un véhicule
   - **2.**: Lister les véhicules créés

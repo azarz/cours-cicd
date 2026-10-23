@@ -39,7 +39,7 @@ Un cas d'utilisation majeur est de permettre aux utilisateurs de trouver un véh
 
 ## Contexte (4/4)
 
-* Voi est entrain de reconstruire cette fonctionnalité et à décidé de sous-traiter le développement de ce projet a l'ENSG...
+* Voi est entrain de reconstruire cette fonctionnalité et à décidé de sous-traiter le développement de ce projet à l'école...
 * Une équipe technique de **Voi** avait commencé l'implémentation du serveur, et vous à mis à disposition une archive [ici](https://cicd-lectures.github.io/assets/vehicle-server.tar.gz), contenant le code source du projet.
 
 ---
