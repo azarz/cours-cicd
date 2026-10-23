@@ -69,7 +69,7 @@ Nous souhaitons que notre livrable soit:
 
 ---
 
-{{< slide background-image="/images/dumpster-fire.gif" >}}
+{{< slide background-image="../images/dumpster-fire.gif" >}}
 
 ---
 

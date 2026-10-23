@@ -1,11 +1,12 @@
 baseURL = 'https://azarz.github.io/cours-cicd/'
+canonifyURLs = true
 locale = 'fr-FR'
 title = 'Introduction au CI/CD'
 theme = ["github.com/joshed-io/reveal-hugo"]
 enableGitInfo = true
 
 [params.author]
-name = "Julien Levesy"
+name = "Amaury Zarzelli"
 
 [outputFormats.Reveal]
 baseName = "index"
