@@ -17,104 +17,58 @@ weight = 40
   - On peut tenter sous Windows et MacOS
 - Un compte sur [{{< icon familly="brands" name="github" >}} GitHub](https://github.com)
 - On va vous demander de travailler en binôme, commencez à réfléchir avec qui vous souhaitez travailler !
-- Indiquez votre handle GitHub [ici](https://docs.google.com/spreadsheets/d/1DEi13z4QaZzkIZmRwZhoEp85pL5zxt401Qb_ENnB8P4/edit?usp=sharing)!
-
----
-
-## Les DevContainers
-
-- On va avoir besoin d'un certain nombre d'outils dans ce cours
-- Pour que tout le monde utilise les mêmes outils dans les bonnes versions on se propose d'utiliser un environement de dévelopement reproductible.
-- Ce n'est pas un problème nouveau, et une solution basée Docker existe:
-  - ➡️ [Les development containers (DevContainers)](https://containers.dev/)
-
----
-
-## VSCode et les Dev Containers
-
-VSCode propose une intégration pour les DevContainers
-
-{{< figure src="https://code.visualstudio.com/assets/docs/devcontainers/containers/architecture-containers.png">}}
-
----
-
-## Démarrer l'environement de dévelopement (Linux & MacOS) 🚀
-
-Ouvrez un terminal et jouez la commande suivante
-
-```bash
-curl -sSL https://raw.githubusercontent.com/cicd-lectures/devenv/refs/heads/main/install.sh | bash
-```
-
-VSCode devrait apparaitre et devrait vous proposer de réouvrir le projet dans un devcontainer, acceptez :)
-
----
-
-## Démarrer l'environement de dévelopement (Windows) 🪟
-
-- **Prérequis**: VSCode d'installé et Docker Desktop
-- Créer un répertoire devenv
-- Créér un fichier `.devcontainer.json` avec [ce contenu](https://raw.githubusercontent.com/cicd-lectures/devenv/refs/heads/main/.devcontainer.json)
-- Ouvrir VSCode dans ce répertoire
-- Installer l'extension [DevContainers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-
-VSCode devrait apparaitre et devrait vous proposer de réouvrir le projet dans un devcontainer, acceptez :)
-
----
-
-## Docker Fix 🔥 🔥
-
-Dans le terminal VSCode
-
-```bash
-sudo usermod -a -G docker $USER
-```
-
-Et on se log out / Log in
-
----
-
-## Checkpoint 🎯
-
-- Vous devriez pouvoir taper la commande `whoami` dans le terminal de VSCode:
-  - Retour attendu: `node`
-
-- Vous devriez pouvoir taper la commande `docker ps`
-  - ... et ne pas voir de message d'erreur 🤡
-
-- Vous devriez pouvoir fermer le fichier "Get Started"...
-  - ... et ouvrir le fichier ``.devcontainer.json``
+- Indiquez votre handle GitHub [ici](https://docs.google.com/spreadsheets/d/1MX39fvTSxRyScfsfGtAzUTM-PfVF59Dj4upNJTekWkw/edit?usp=sharing)!
 
 ---
 
 ## Authentification avec GitHub
 
-Nous allons avoir besoin d'intéragir avec GitHub depuis notre DevContainer, nous devons donc nous authentifier aupres de GitHub.
+Pour interagir avec GitHub en HTTPS, nous allons utiliser un jeton d'accès et le conserver en cache pendant 1h pour éviter de le saisir à chaque commande.
 
-1. Dans le terminal de VSCode on tapez la commande suivante:
+### Créer un jeton d'accès personnel
+
+1. Sur GitHub, cliquez sur votre photo de profil, puis sur **Settings**.
+2. Dans le menu, ouvrez **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
+3. Cliquez sur **Generate new token**, donnez-lui un nom et choisissez une date d'expiration couvrant le cours.
+4. Dans **Resource owner**, choisissez votre compte GitHub.
+
+---
+
+### Choisir les accès du jeton
+
+5. Dans **Repository access**, choisissez **All repositories** pour inclure le dépôt que vous créerez plus tard. Vous pourrez ensuite limiter l'accès à ce dépôt.
+6. Dans **Repository permissions**, autorisez **Contents** et **Workflows** en **Read and write** pour publier votre code et vos workflows GitHub Actions.
+7. Cliquez sur **Generate token**, puis copiez le jeton et conservez-le dans un gestionnaire de mots de passe : GitHub ne l'affichera plus.
+
+🔒 Ce jeton est secret, comme un mot de passe : ne le partagez pas et ne l'ajoutez jamais à un dépôt.
+
+📖 [Tutoriel officiel GitHub : créer un jeton d'accès personnel](https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+
+---
+
+## Conserver les identifiants pour Git
+
+Dans le terminal de VSCode, configurez le cache des identifiants pour une heure :
 
 ```bash
-gh auth login --git-protocol ssh --hostname github.com --web
+git config --global credential.helper 'cache --timeout=3600'
 ```
 
-2. On accepte de générer une nouvelle clé SSH pour le compte
-3. On ne mets pas de passphrase (ou alors on s'en souvient 🤪),
-4. On indique un Titre (DevContainer Cours CICD par exemple 👀)
-5. On appuie sur `Entrée` pour ouvrir la page de login GitHub
-6. On sélectionne son compte, et on tape le code a usage unique indiqué dans la console
+Lors de votre premier `git push` en HTTPS, Git vous demandera votre nom d'utilisateur GitHub, puis un mot de passe : collez le **jeton** à la place du mot de passe. Il est normal que rien ne s'affiche pendant la saisie.
+
+Git garde les identifiants en mémoire pendant une heure au maximum, ou jusqu'au redémarrage. Ensuite, il faudra saisir à nouveau le même jeton, tant qu'il n'a pas expiré.
 
 ---
 
 ## Checkpoint 🎯
 
-- Vous devriez maintenant être en mesure de taper la commande suivante:
-    - `ssh git@github.com`
-- Et de voir le message suivant
+Vérifiez la configuration du cache :
 
+```bash
+git config --global --get credential.helper
 ```
-Hi <username>! You've successfully authenticated, but GitHub does not provide shell access.
-Connection to github.com closed.
-```
+
+La commande doit afficher `cache --timeout=3600`. Vous vérifierez l'authentification lors du premier `git push`, après avoir créé votre dépôt.
 
 ---
 
