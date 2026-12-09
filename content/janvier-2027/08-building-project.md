@@ -69,10 +69,6 @@ Nous souhaitons que notre livrable soit:
 
 ---
 
-{{< slide background-image="../images/dumpster-fire.gif" >}}
-
----
-
 ## On en est où la dedans? (1/2)
 
 - **Le code**

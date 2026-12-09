@@ -60,18 +60,6 @@ Git garde les identifiants en mémoire pendant une heure au maximum, ou jusqu'au
 
 ---
 
-## Checkpoint 🎯
-
-Vérifiez la configuration du cache :
-
-```bash
-git config --global --get credential.helper
-```
-
-La commande doit afficher `cache --timeout=3600`. Vous vérifierez l'authentification lors du premier `git push`, après avoir créé votre dépôt.
-
----
-
 ### Configurer son identité dans git
 
 Git a besoin de connaitre votre identité pour fonctionner, pour la confiurer il faut jouer les commandes suivantes:
@@ -82,6 +70,34 @@ git config --global user.email "YOUR_EMAIL"
 ```
 
 💡 Si vous ne souhaitez pas publier votre adresse email, vous pouvez utiliser [l'adresse anomymisée fournie par GitHub](https://github.com/settings/emails)
+
+---
+
+### Installation de Node.js
+
+Le projet tout au long du cours utilise Node.js, il faudra donc s'assurer qu'il est présent sur vos machines, avec la dernière version LTS.
+
+```
+node -v
+```
+
+Si la commande fonctionne et affiche une version du style `26.x.x`, il n'y a rien à faire.
+
+Si la commande fonctionne mais affiche une version inférieure à 26, mettre à jour Node à l'aide du module `n` :
+
+```
+sudo npm install -g n
+sudo n lts
+```
+
+Si la commande est en erreur installer Node et sa dernière version LTS et avec les commandes suivantes :
+
+```
+sudo apt update
+sudo apt install -y nodejs npm
+sudo npm install -g n
+sudo n lts
+```
 
 ---
 

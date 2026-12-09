@@ -73,9 +73,9 @@ A partir de la vous pouvez ouvrir le fichier `README.md` et commencer à suivre 
 - Pas de gestion de version
 - `node_modules` nous est fourni tel quel, aucun moyen de le reconstruire.
 - Le projet ne fonctionne pas complètement,
-  - delete réponds un erreur 😭
-  - create accepte un shortcode de 6 caractères, et en demande 4!
-- On lance le js directement depuis `dist`...mais on ne sait pas le générer!
+  - delete répond une erreur 😭
+  - create accepte un shortcode de 6 caractères, et en demande 4 !
+- On lance le js directement depuis `dist`... mais on ne sait pas le générer !
 
 ---
 
