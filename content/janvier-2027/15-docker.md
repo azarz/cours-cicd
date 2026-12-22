@@ -385,9 +385,9 @@ Bon... pourquoi je vous embête avec tout ça?
 ## Docker est un moyen idéal de livrer notre application!
 
 - Notre application à besoin:
-  - De NodeJS en version 20.x
+  - De NodeJS en version 26.x
   - De nos dépendances de production
-  - Du code généré pour s'exécuter
+  - De notre code source pour s'exécuter
 - Docker nous permet de packager tout ça en une seule image!
 
 ---
@@ -396,7 +396,7 @@ Bon... pourquoi je vous embête avec tout ça?
 
 - A partir de l'image de base [NodeJS](https://hub.docker.com/_/node) une image du vehicle-server
 - Il vous faut copier les sources avec l'instruction [COPY](https://docs.docker.com/reference/dockerfile/)
-- Compiler le serveur
+- Installer les dépendances du serveur
 - Faire en sorte que le point d'entrée de l'image soit le serveur ([ENTRYPOINT](https://docs.docker.com/reference/dockerfile/#entrypoint))
 - L'image doit être utilisable avec la commande suivante
 
@@ -417,13 +417,12 @@ docker run \
 ## ✅ Construire une Image du Vehicle Server
 
 ```Dockerfile
-FROM node:22-alpine3.22
+FROM node:26-alpine3.25
 COPY . /app
 WORKDIR /app
-RUN npm install && \
-  npm run build
+RUN npm install
 
-ENTRYPOINT ["node", "/app/dist/index.js"]
+ENTRYPOINT ["node", "/app/src/index.js"]
 ```
 
 ---
@@ -433,7 +432,6 @@ ENTRYPOINT ["node", "/app/dist/index.js"]
 - On part d'une image de base avec NodeJS
 - On copie l'intégralité de nos sources dedans
 - On Installe nos dépendances
-- On compile le code Typescript
 
 ---
 
@@ -460,28 +458,26 @@ ENTRYPOINT ["node", "/app/dist/index.js"]
 
 En partant de votre Dockerfile, creez un build en deux étapes:
 
-- **1.**: Une étape qui transpile l'application Typescript vers Javascript
-- **2.**: Une étape qui installe les dépendances de production uniquement et qui copie le code JS généré depuis l'étape de build.
+- **1.**: Une étape qui installe uniquement les dépendances de production, à partir du `package-lock.json` (💡 `npm ci --omit=dev`)
+- **2.**: Une étape qui copie uniquement le répertoire `node_modules` depuis l'étape précédente, ainsi que le code source de l'application (`src/`).
 
 ---
 
 ## ✅ Optimiser l'Image du Vehicle Server
 
 ```Dockerfile
-FROM node:20-alpine3.19 AS build
-COPY . /app
-WORKDIR /app
-RUN npm install && \
-  npm run build
-
-FROM node:20-alpine3.19 AS runtime
-RUN mkdir -p /app
+FROM node:26-alpine3.25 AS deps
 WORKDIR /app
 COPY ./package.json ./package-lock.json ./
-RUN npm install --production
-COPY --from=build /app/dist /app/dist
+RUN npm ci --omit=dev
 
-ENTRYPOINT ["node", "/app/dist/index.js"]
+FROM node:26-alpine3.25 AS runtime
+WORKDIR /app
+COPY ./package.json ./
+COPY --from=deps /app/node_modules /app/node_modules
+COPY ./src /app/src
+
+ENTRYPOINT ["node", "/app/src/index.js"]
 ```
 
 Quelle est la taille de l'image?

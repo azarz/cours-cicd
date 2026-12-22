@@ -1,23 +1,22 @@
 {{- if strings.Contains (.Get "tags") "imports" -}}
-import {expect, jest, test} from '@jest/globals';
-import { Pool } from 'pg';
-import { Request, Response } from 'express';
-
-import { FakeResponse } from "../fake/response";
-import { CreateVehicleController } from "./create";
-import { Vehicle } from "../model/vehicle";
-import { VehicleStore } from "../store/vehicle";
-import { AppError, ErrorCode } from "../errors";
+const { FakeResponse } = require('../fake/response');
+const { CreateVehicleController } = require('./create');
+const { Vehicle } = require('../model/vehicle');
+const { VehicleStore } = require('../store/vehicle');
+const { AppError, ErrorCode } = require('../errors');
 
 {{- end }}
 {{- if strings.Contains (.Get "tags") "mocks" }}
 
-// On définit ici un module `Mock` ie: tout chargement du module `import { VehicleStore } from "../store/vehicle'`
+// On définit ici un module `Mock` ie: tout chargement du module `require('../store/vehicle')`
 // retournera une """fausse""" implémentation qui  n'intéragit pas avec la base de données.
-jest.mock('../store/vehicle', (() => ({
+jest.mock('../store/vehicle', () => ({
   VehicleStore: jest.fn().mockImplementation(() => {
+    // `jest.mock` est exécuté avant les `require` du fichier : on charge donc ici le module `Vehicle`.
+    const { Vehicle } = jest.requireActual('../model/vehicle');
+
     return {
-      createVehicle: jest.fn().mockImplementation(async (req: any): Promise<Vehicle> => {
+      createVehicle: jest.fn().mockImplementation(async (req) => {
         return new Vehicle(
           12,
           req.shortcode,
@@ -27,18 +26,18 @@ jest.mock('../store/vehicle', (() => ({
       }),
     }
   })
-})));
+}));
 
 {{- end }}
 {{- if strings.Contains (.Get "tags") "tests" -}}
 // Describe décrit un groupe logique de tests, ayant la même logique de mise en place et de nettoyage.
 describe('create vehicle controller', () => {
-  let controller: CreateVehicleController;
-  let store: VehicleStore;
+  let controller;
+  let store;
 
   // Avant chaque test on réinitialise le store et le controller.
   beforeEach(() => {
-    store =  new VehicleStore({} as Pool); // <- instance mockée!
+    store = new VehicleStore({}); // <- instance mockée!
     controller = new CreateVehicleController(store);
   });
 
@@ -57,7 +56,7 @@ describe('create vehicle controller', () => {
     const resp = new FakeResponse();
 
     // When.
-    await controller.handle(req as Request, resp as unknown as Response);
+    await controller.handle(req, resp);
 
     // Then.
     expect(resp.gotStatus).toEqual(200);
@@ -84,20 +83,17 @@ describe('create vehicle controller', () => {
         longitude: 45,
         latitude: 45
       },
-    } as Request;
+    };
 
     // When.
     try {
-      await controller.handle(req, {} as Response);
+      await controller.handle(req, {});
     } catch (err) {
       // Then.
       expect(err).toBeInstanceOf(AppError);
-
-      const typedError = err as AppError;
-
-      expect(typedError.code).toBe(ErrorCode.BadRequest);
-      expect(typedError.message).toBe("Invalid create vehicle request");
-      expect(typedError.details).toEqual({
+      expect(err.code).toBe(ErrorCode.BadRequest);
+      expect(err.message).toBe("Invalid create vehicle request");
+      expect(err.details).toEqual({
         violations: [ "Shortcode must be only 4 characters long" ],
       });
     }

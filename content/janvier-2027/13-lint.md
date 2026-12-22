@@ -25,33 +25,29 @@ weight = 140
 Par exemple
 
 - Appel d'une fonction asynchrone sans utiliser await
-- Une assignation ou une lecture de variable non typée
+- Utilisation d'une variable non déclarée
 - Problèmes d'indentation
 - Risque d'injection SQL ou d'exécution arbitraire de commandes
 - Utilisation de "nombres magiques"...
 
 ---
 
-## Comparaison avec Typescript
+## Javascript et les erreurs "silencieuses"
 
-```ts
-function sayName(value: any) {
-  console.log(value.name);
+```js
+function getDiscount(user) {
+  if (user.isPremium = true) {
+    return discont;
+  }
+  return 0;
 }
 ```
 
-- Cet exemple de code est valide pour le compilateur Typescript
-- Il est en revanche **dangereux**, aucune vérification n'est faite pour prouver que value à un attribut `name`
-- Ce n'est pas parce que le code est correct d'un point de vue typage qu'il est forcément juste!
-    - Il n'y à pas de *ça compile alors ça marche*
-
----
-
-## Typescript + Lint = ❤️
-
-- Typescript nous permets d'annoter notre code avec des informations supplémentaires sur le type de variables
-- Cet ajout d'information permets aux analyseurs de code d'affiner leurs vérifications
-- Ce sont deux outils parfaitement complémentaires!
+- Ce code se charge sans aucune erreur: Javascript n'a pas de compilateur pour nous prévenir!
+- Il est pourtant **faux**:
+  - `=` au lieu de `===`: on **assigne** `isPremium` au lieu de le comparer, la condition est toujours vraie
+  - `discont` n'existe pas: le programme plantera... mais seulement à l'exécution, en production 💥
+- ➡️ Le linter est notre premier filet de sécurité, avant même d'exécuter le code!
 
 ---
 
@@ -67,50 +63,50 @@ function sayName(value: any) {
 
 ---
 
-## typescript-eslint
-
-- ESLint n'est conçu que pour travailler avec Javascript
-- Fort heureusement le projet [typescript-eslint](https://typescript-eslint.io) étends les capacités d'eslint pour qu'il puisse supporter Typescript!
-- Il arrive avec un parseur typescript et aussi un [lot de règles groupés par presets](https://typescript-eslint.io/rules/) pour valider du code TS
-
----
-
-## 🎓 Exercice : Mettez en place typescript-eslint dans votre projet
+## 🎓 Exercice : Mettez en place ESLint dans votre projet
 
 Dans une nouvelle branche, à jour de `main`, de votre dépot `vehicle-server`
 
-- Mettez en place `typescript-eslint` en suivant le [guide de mise en place](https://typescript-eslint.io/getting-started/)
-- On souhaite activer les presets `strict` et `stylistic`
-- On souhaite aussi que `npm run lint` excécute l'analyse statique sur la base de code typescript!
-- ⚠️ On souhaite passer le linter uniquement sur les sources, pas le répertoire `dist`
+- Mettez en place `eslint` en suivant le [guide de mise en place](https://eslint.org/docs/latest/use/getting-started)
+- On souhaite activer les règles recommandées (`js/recommended`)
+- ⚠️ Notre projet utilise des modules CommonJS (`require`), et s'exécute avec NodeJS: pensez à le déclarer dans la configuration!
+  - 💡 [`sourceType`](https://eslint.org/docs/latest/use/configure/language-options) et le paquet [`globals`](https://www.npmjs.com/package/globals)
+- On souhaite aussi que `npm run lint` excécute l'analyse statique sur le code source du projet (`./src`)!
 - Corrigez éventuellement les erreurs et warnings rapportées
   - 💡eslint peut corriger certaines erreurs automatiquement! (`npx eslint --help`?)
 
 ---
 
-## ✅ Solution : Mettez en place typescript-eslint dans votre projet
+## ✅ Solution : Mettez en place ESLint dans votre projet
 
 1. On ajoute les dépendances de développement au package npm du projet
 
 ```bash
-npm install --save-dev eslint @eslint/js typescript-eslint
+npm install --save-dev eslint @eslint/js globals
 ```
 
-2. On ajoute la configuration typescript-eslint
+2. On ajoute la configuration ESLint
 
 ```js
 // ./eslint.config.mjs
-// @ts-check
-
-import eslint from '@eslint/js';
+import js from '@eslint/js';
+import globals from 'globals';
 import { defineConfig } from 'eslint/config';
-import tseslint from 'typescript-eslint';
 
-export default defineConfig(
-  eslint.configs.recommended,
-  tseslint.configs.strict,
-  tseslint.configs.stylistic,
-);
+export default defineConfig([
+  {
+    files: ['**/*.js'],
+    plugins: { js },
+    extends: ['js/recommended'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: {
+        ...globals.node,
+        ...globals.jest, // Utile plus tard pour nos fichiers de tests!
+      },
+    },
+  },
+]);
 ```
 
 ---
@@ -138,7 +134,7 @@ npm run lint
 
 ## 🎓 Exercice : Ouvrez une PR qui rajoute l'execution du lint à votre workflow de CI
 
-Nous voulons maintenant que le workflow de CI excécute le lint après la compilation
+Nous voulons maintenant que le workflow de CI excécute le lint après l'installation des dépendances
 
 ---
 
@@ -160,9 +156,9 @@ Nous voulons maintenant que le workflow de CI excécute le lint après la compil
 
 Nous avons vu:
 
-- L'analyse statique est un outil complémentaire au typage statique
+- L'analyse statique détecte des problèmes sans exécuter le code, un atout précieux en Javascript où aucun compilateur ne vérifie notre code
 - Cela permet de détecter des problèmes et d'assurer une bonne utilisation du langage
-- Nous avons mis en place ESLint + typescript-eslint
+- Nous avons mis en place ESLint
 - Et notre workflow vérifie que notre base de code respecte toutes les règles de lint!
 - ➡️ Si le CI est vert, vous pouvez merger votre PR!
 

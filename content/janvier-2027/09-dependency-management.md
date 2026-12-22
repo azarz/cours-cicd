@@ -96,7 +96,7 @@ Mais le pire, c'est que c'est un problème récursif! Nos dépendances ont aussi
 
 - Un fichier ou un répertoire décrit par un fichier `package.json`
 - Un paquet peut mettre à disposition:
-  - Un module Javascript / Typescript
+  - Un module Javascript
   - Des scripts exécutables
     - Pour lancer un script il vous faut utiliser la commande `npx <script>`
 
@@ -153,44 +153,35 @@ Mais le pire, c'est que c'est un problème récursif! Nos dépendances ont aussi
 
 ---
 
-## 🎓 Exercice: Ajoutez Typescript comme dépendance
+## 🎓 Exercice: Ajoutez nodemon comme dépendance
 
-- Il nous faut typescript d'installé pour pouvoir générer du Javascript
-- Le package se trouve [ici](https://www.npmjs.com/package/typescript)
+- Pendant le développement, on aimerait que le serveur redémarre automatiquement à chaque modification du code
+- C'est exactement ce que fait l'outil [nodemon](https://www.npmjs.com/package/nodemon)
 - Quels sont les fichiers / répertoires changés ou créés par npm? Quels sont leur roles?
 
 ---
 
-## ✅ Exercice: Ajoutez Typescript comme dépendance
+## ✅ Exercice: Ajoutez nodemon comme dépendance
 
-- `npm install --save-dev typescript`
-  - ⚠️ `-D` ou `--save-dev`: Typescript n'est pas utile a l´exécution!
+- `npm install --save-dev nodemon`
+  - ⚠️ `-D` ou `--save-dev`: nodemon n'est pas utile a l´exécution en production!
 - Une section `devDependencies` est ajoutée au `package.json`
-  - `typescript` est listé avec la version `^5.9.3`
+  - `nodemon` est listé avec la version `^3.1.14`
 - Un mystérieux fichier `package-lock.json` est aussi généré!
-- Enfin un répertoire `node_modules` est créé content le code du package `typescript`!
+- Enfin un répertoire `node_modules` est créé content le code du package `nodemon`... et de ses dépendances!
 
 ---
 
-## Configurer le Compilateur Typescript
+## Utiliser nodemon
 
-`tsc` nécessite un fichier de configuration `tsconfig.json` pour fonctionner.
+- `nodemon` met à disposition un script exécutable
+- On peut donc le lancer avec `npx`:
 
-Créez ce fichier et ajoutez le contenu suivant:
-
-```json
-{
-  "compilerOptions": {
-    "target": "es2020",                                  /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */
-    "module": "commonjs",                                /* Specify what module code is generated. */
-    "outDir": "dist",                                   /* Specify an output folder for all emitted files. */
-    "esModuleInterop": true,                             /* Emit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility. */
-    "forceConsistentCasingInFileNames": true,            /* Ensure that casing is correct in imports. */
-    "strict": true,                                      /* Enable all strict type-checking options. */
-    "skipLibCheck": true                                 /* Skip type checking all .d.ts files. */
-  }
-}
+```bash
+npx nodemon src/index.js
 ```
+
+- Modifiez un fichier de `src/`, que se passe-t-il?
 
 ---
 
@@ -247,19 +238,19 @@ Mais tout ça dépends du bon vouloir et de la rigueur des mainteneurs 😅
 
 ## Contraindre des versions avec NPM
 
-`typescript` est listé avec la version `^5.9.3` (notez le `^`), qu'est ce que cela signifie?
+`nodemon` est listé avec la version `^3.1.14` (notez le `^`), qu'est ce que cela signifie?
 
 ---
 
 NPM liste en dépendance des `ranges` de versions, cela signifie:
 
 - `^` : Toutes les versions ayant la meme version majeure
-  - exemple: `5.6.4`, `5.9.10`, `5.48.4`
+  - exemple: `3.1.14`, `3.2.0`, `3.48.4`
 - `~` : Toutes les versions ayant la meme version mineure
-  - exemple: `5.6.4`, `5.6.5`, `5.6.6`
+  - exemple: `3.1.14`, `3.1.15`, `3.1.16`
 - `>`, `>=` : Toutes les version superieures a la version indiquée
-  - exemple:`5.6.4`, `6.4.3` etc...
-- `5.6.4`: Un range d'une valeur unique... on fixe la version
+  - exemple:`3.1.14`, `4.0.3` etc...
+- `3.1.14`: Un range d'une valeur unique... on fixe la version
 
 ---
 
@@ -312,45 +303,36 @@ Que se passe t'il si, entre deux installations, une nouvelle version autorisée 
 </br>
 </br>
 
-🎓 Que continent votre fichier `package-lock.json`? Quelle est la particularité du paquet `typescript`?
+🎓 Que continent votre fichier `package-lock.json`? Combien de paquets ont été installés pour `nodemon`? Que signifie l'attribut `"dev": true`?
 
 ---
 
-## 🎓 Exercice: Installez les dépendances nécessaires pour transpiler et exécuter le projet!
+## 🎓 Exercice: Installez les dépendances nécessaires pour exécuter le projet!
 
-- Pour compiler:
-  - Il nous faut les définitions de types des libraries JS utilisées (paquets `@types/xxxx`)
-  - Les définitons [de types de NodeJS](https://www.npmjs.com/package/@types/node)
-- Pour exécuter:
-  - Il nous faut le framework web [express](https://www.npmjs.com/package/express) **en version 5.0.1**!
-  - Il nous faut aussi la lib [pg](https://www.npmjs.com/package/pg), pour se connecter à la base de donnée
+- Il nous faut le framework web [express](https://www.npmjs.com/package/express) **en version 5.0.1**!
+- Il nous faut aussi la lib [pg](https://www.npmjs.com/package/pg), pour se connecter à la base de donnée
 - Faites attention a bien différencier les dépendances d'exécution, des dépendances de développement
 
 ---
 
-Voici les commandes pour compiler et lancer le serveur
+Voici les commandes pour lancer le serveur
 
 ```bash
 # Lancer le serveur de base de données (si il n'existe pas déja!)
 docker run -d -name vehicle-database -e POSTGRES_USER=vehicle -e POSTGRES_PASSWORD=vehicle -e POSTGRES_DB=vehicle -p 5432:5432 postgis/postgis:16-3.4-alpine
-# Compile le serveur de Typescript vers Javascript
-npx tsc
 # Lance le serveur javascript
-node dist/index.js
+node src/index.js
 # Vous pouvez ensuite rejouer les requètes du README!
 ```
 
 ---
 
-## ✅ Solution: Installez les dépendances nécessaires pour transpiler et exécuter le projet!
+## ✅ Solution: Installez les dépendances nécessaires pour exécuter le projet!
 
 ```bash
-npm install --save-dev @types/express @types/node @types/pg
 npm install express@5.0.1 pg
 
-rm -rf dist/
-npx tsc
-node dist/index.js
+node src/index.js
 ```
 
 (Bonus) Combien de dépendances ont été installées au total? 😱
@@ -359,7 +341,7 @@ node dist/index.js
 
 ## Audit de dépendances
 
-- Du coup cette petite aventure nous aura fait installer **107 paquets**!
+- Du coup cette petite aventure nous aura fait installer **plus de 120 paquets**!
 - Il est virtuellement impossible d'aller auditer soi même toutes ces dépendances!
 - npm fournit une commande `audit` qui permets de détecter (voir même de corriger automatiquement) des problèmes de sécurité sur l'arbre de dépendances!
   - ⚠️ Toutes les failles de sécurité ne se valent pas ([exemple](https://daniel.haxx.se/blog/2023/08/26/cve-2020-19909-is-everything-that-is-wrong-with-cves/))
@@ -377,8 +359,8 @@ Cela permets de "normaliser" les commandes utilisées pour travailler avec un pr
 {
   // ...
   "scripts": {
-    "build": "rm -rf ./dist && tsc",
-    "start": "npm run build && node dist/index.js",
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
     "start-db": "docker container run -d -name vehicle-database -e POSTGRES_USER=vehicle -e POSTGRES_PASSWORD=vehicle -e POSTGRES_DB=vehicle -p 5432:5432 postgis/postgis:16-3.4-alpine",
     "stop-db": "docker container rm -f vehicle-database"
   },
@@ -390,7 +372,7 @@ Cela permets de "normaliser" les commandes utilisées pour travailler avec un pr
 
 ```bash
 npm run start-db
-npm run start
+npm run start # ou `npm run dev` pour redémarrer automatiquement à chaque changement
 npm run stop-db
 ```
 
@@ -400,7 +382,7 @@ npm run stop-db
 
 - Nous avons vu les défis de la gestion de dépendance et le fonctionnement de NPM!
 - Un paquet npm sans `package-lock.json` n'est pas reproductible!
-- Nous sommes maintenant capable de compiler et d'exécuter notre projet!
+- Nous sommes maintenant capable d'installer les dépendances et d'exécuter notre projet!
   - C'est une étape importante, créez donc un commit pour sauvegarder ça!
 
 {{% /section %}}

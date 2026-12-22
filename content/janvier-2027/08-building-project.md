@@ -77,7 +77,7 @@ Nous souhaitons que notre livrable soit:
 - **Les dépendances de notre code**
   - ❌ On ne sait ni les récupérer, ni les contrôler.
 - **Les outils permettant de générer notre livrable**
-  - ❌ Typescript 5 est indiqué dans la documentation fournie mais c'est tout
+  - ❌ La documentation fournie indique seulement qu'il faut `nodejs`, sans plus de précisions
 
 ---
 
@@ -115,7 +115,7 @@ Nous souhaitons que notre livrable soit:
 
 ## Les grandes étapes de la génération de notre livrable
 
-1. `build`: Compilation de l'application
+1. `build`: Préparation de l'application (installation des dépendances, compilation pour les langages compilés...)
 2. `lint`: Analyse statique de code pour détecter des problèmes ou risques
 3. `test`: Exécution de la suite de tests automatisées
 4. `package`: Création du livrable
@@ -131,7 +131,7 @@ Notre première étape va etre de faire en sorte de pouvoir lancer le serveur da
 
 Cela sigifie:
 
-1. Installer toutes les dépendances nécesaires pour la génération et l´exécution de notre code
-2. Générer du code exécutable (appeler `tsc`)
+1. Installer toutes les dépendances nécesaires pour le développement et l´exécution de notre code
+2. Lancer le serveur à partir des sources (`node src/index.js`)
 
 {{% /section %}}

@@ -29,5 +29,6 @@ weight = 20
   * Le code source est visible [ici](https://github.com/azarz/cours-cicd)
 * Le cours va donner lieu a un projet en guise d'evaluation.
   * Les details vous seront donnés en fin de cours.
+* Utilisation de l'IA générative : adaptation du cours de 2026 pour supprimer les références à TypeScript et les traduire en JavaScript vanilla.
 
 {{% /section %}}

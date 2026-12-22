@@ -66,39 +66,27 @@ On parle de **SUT**, System Under Test.
 
 ---
 
-- Javascript / Typescript ne fourni pas de framework de tests, Il nous faut en installer un nous même
+- Javascript ne fournit pas de framework de tests complet, Il nous faut en installer un nous même
 - On se propose d'utiliser [Jest](https://jestjs.io)
 - Permets de décrire des tests, faire des assertions et définir des mocks simplement, tout en un!
 - La encore, hautement configurable et extensible!
 
 ---
 
-## Jest & Typescript
-
-- Jest est conçu pour décrire des tests en Javascript...
-- Pour utiliser Typescript, il nous faut utiliser un [transformer](https://jestjs.io/docs/code-transformation) Jest qui transforme les tests décrits en Typescript vers Javascript
-- Plusieurs options existent. On se propose d'utiliser [ts-jest](https://kulshekhar.github.io/ts-jest/docs)
-
----
-
-## 🎓 Exercice: Installez Jest et ts-jest🐛
+## 🎓 Exercice: Installez Jest 🐛
 
 - Dans une nouvelle branche à jour de main!
-- Suivez [la procédure d'installation de ts-jest](https://kulshekhar.github.io/ts-jest/docs/getting-started/installation)
+- Suivez [la procédure d'installation de Jest](https://jestjs.io/docs/getting-started)
 - Faites aussi en sorte que la commande `npm run test` appelle `jest`
 
 ---
 
-## ✅ Solution:  Installez Jest et ts-jest🐛
+## ✅ Solution:  Installez Jest 🐛
 
 1. Installation du framework de test
 
 ```bash
-# Installation des dépendances
-npm install --save-dev jest ts-jest @types/jest
-
-# Initialisation de la configuration de jest
-npx ts-jest config:init
+npm install --save-dev jest
 ```
 
 2. Ajout du script test dans le fichier `package.json`
@@ -128,8 +116,8 @@ Vous deviez obtenir ce message d'erreur!
 No tests found, exiting with code 1
 Run with `--passWithNoTests` to exit with code 0
 In /workspace/vehicle-server
-  23 files checked.
-  testMatch: **/__tests__/**/*.[jt]s?(x), **/?(*.)+(spec|test).[tj]s?
+  13 files checked.
+  testMatch: **/__tests__/**/*.?([mc])[jt]s?(x), **/?(*.)+(spec|test).?([mc])[jt]s?(x) - 0 matches
 ```
 
 Bon c'est bien sympa, mais il faudrait ajouter notre premier test.
@@ -170,18 +158,18 @@ Pourtant le shortcode donné est `abbc`, du coup le serveur devrait accepter cet
 ## Vie d'une requète dans notre serveur
 
 - Notre serveur réponds a certaines combinaisons de verbes HTTP + path: **les routes**
-- Les routes sont configurées dans le fichier `app.ts`
+- Les routes sont configurées dans le fichier `app.js`
 - A chaque route est associé un `Controller` qui **valide puis traduit** une requète HTTP vers de la logique métier
   - Les controlleurs se trouvent dans `./src/controller`
 - Les controlleurs, pour persister les données peuvent utiliser aussi le `VehicleStore`, qui permets de manipuler les véhicles en base
-  - Le store se trouve dans `./stc/store/vehicle.ts`
+  - Le store se trouve dans `./src/store/vehicle.js`
 
 🎓 Exercice: Avec ces informations, pouvez vous isoler la ligne problèmatique dans notre code?
 
 ---
 
-- `./src/controller/create.ts` L41 est problèmatique
-- Ce qui fait que `validateRequestPayload` retourne une violation L16
+- `./src/controller/create.js` L34 est problèmatique
+- Ce qui fait que `validateRequestPayload` retourne une violation L9
 - Et du coup le controller jette une instance de `AppError`
 - La correction est facile à faire...
 - ...mais essayons d'abord d'écrire un test qui prouve que la logique de validation fonctionne!
@@ -211,10 +199,10 @@ Pourtant le shortcode donné est `abbc`, du coup le serveur devrait accepter cet
 
 ## Mise en place du test
 
-Créez un fichier `./src/controller/create.test.ts` et ajoutez le contenu suivant.
+Créez un fichier `./src/controller/create.test.js` et ajoutez le contenu suivant.
 
-```ts
-{{< snippet src="snippets/ut-boilerplate.ts" tags="imports,mocks">}}
+```js
+{{< snippet src="snippets/ut-boilerplate.js" tags="imports,mocks">}}
 ```
 
 ---
@@ -230,8 +218,8 @@ Créez un fichier `./src/controller/create.test.ts` et ajoutez le contenu suivan
 
 Ajoutez le bloc suivant a la fin de votre fichier de test
 
-```ts
-{{< snippet src="snippets/ut-boilerplate.ts" tags="tests">}}
+```js
+{{< snippet src="snippets/ut-boilerplate.js" tags="tests">}}
 ```
 
 Vous pourez ensuite lancer `npm run test`
@@ -239,7 +227,7 @@ Vous pourez ensuite lancer `npm run test`
 ---
 
 ```bash
- PASS  src/controller/create.test.ts
+ PASS  src/controller/create.test.js
   create vehicle controller
     ✓ creates valid vehicle (1 ms)
 
@@ -256,8 +244,8 @@ Ran all test suites.
 
 Il nous faut maintenant implémenter le corps du test
 
-```ts
-{{< snippet src="snippets/ut-boilerplate.ts" tags="testsbody">}}
+```js
+{{< snippet src="snippets/ut-boilerplate.js" tags="testsbody">}}
 ```
 
 Vous pouvez maintenant relancer `npm run test`
@@ -265,7 +253,7 @@ Vous pouvez maintenant relancer `npm run test`
 ---
 
 ```bash
- FAIL  src/controller/create.test.ts
+ FAIL  src/controller/create.test.js
   create vehicle controller
     ✕ creates valid vehicle (2 ms)
 
@@ -273,16 +261,16 @@ Vous pouvez maintenant relancer `npm run test`
 
     Invalid create vehicle request
 
-      16 |     const violations = validateRequestPayload(req.body);
-      17 |     if (violations.length > 0) {
-    > 18 |       throw new AppError(
+       9 |     const violations = validateRequestPayload(req.body);
+      10 |     if (violations.length > 0) {
+    > 11 |       throw new AppError(
          |             ^
-      19 |         ErrorCode.BadRequest,
-      20 |         "Invalid create vehicle request",
-      21 |         { violations: violations },
+      12 |         ErrorCode.BadRequest,
+      13 |         "Invalid create vehicle request",
+      14 |         { violations: violations },
 
-      at CreateVehicleController.handle (src/controller/create.ts:18:13)
-      at Object.<anonymous> (src/controller/create.test.ts:70:26)
+      at CreateVehicleController.handle (src/controller/create.js:11:13)
+      at Object.handle (src/controller/create.test.js:52:22)
 
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 1 total
@@ -310,7 +298,7 @@ La méthode handle à jeté une `AppError`! Notre test mets en évidence notre b
 
 ## ✅ Solution: Valider la réponse
 
-```ts
+```js
 expect(resp.gotJson).toEqual({
     vehicle: new Vehicle(
         12,
@@ -333,17 +321,15 @@ expect(resp.gotJson).toEqual({
 - Quelques indications:
   - 💡Il faut appeler la methode dans un bloc `try` / `catch` pour capturer l'exception
   - 💡Il vous faut aussi valider que le type de l'exception est `AppError`, jest à une assertion pour ça
-  - 💡Pour accéder au attributs d'une `AppError`, il vous faut convertir l'exception avec le mot clé `as`
-    - `const myErr = err as AppError`
-  - 💡La définition de `AppError` se trouve dans  `./src/errors.ts`
+  - 💡La définition de `AppError` se trouve dans  `./src/errors.js`
   - 💡Comment se comporte votre test si aucune erreur n'est jetée?
 
 ---
 
 ## ✅ Solution: Ecrire le cas négatif!
 
-```ts
-{{< snippet src="snippets/ut-boilerplate.ts" tags="tests,negativetestbody">}}
+```js
+{{< snippet src="snippets/ut-boilerplate.js" tags="tests,negativetestbody">}}
 ```
 
 ---
@@ -429,65 +415,92 @@ Source [octo.com](https://blog.octo.com/la-pyramide-des-tests-par-la-pratique-1-
 
 ## Nous avons un AUTRE BUG 😭😱
 
-Lorsque l'on crée un véhicule...
+Un utilisateur à Paris se plaint: l'application lui propose des véhicules... très loin de lui 🤔
+
+On essaye de reproduire, en créant un véhicule à Paris, et un autre ailleurs
 
 ```bash
 curl \
     -H "Content-Type: application/json" \
-    --data '{"shortcode":"abbccc", "battery": 12, "latitude": 53.43, "longitude": 43.43}' \
+    --data '{"shortcode":"pari", "battery": 80, "latitude": 48.86, "longitude": 2.34}' \
+    localhost:8080/vehicles | jq
+curl \
+    -H "Content-Type: application/json" \
+    --data '{"shortcode":"loin", "battery": 80, "latitude": 2.34, "longitude": 48.86}' \
     localhost:8080/vehicles | jq
 ```
 
-Le serveur intervertit la longitude et la latitude 🤦
+Puis on cherche le véhicule le plus proche de Paris
 
-```json
-{
-  "vehicle": {
-    "id": 1,
-    "shortcode": "abbccc",
-    "battery": 12,
-    "position": {
-      "longitude": 53.43, // <- devrait etre 43.43
-      "latitude": 43.43   // <- devrait etre 53.43
-    }
-}
+```bash
+curl "localhost:8080/vehicles?latitude=48.85&longitude=2.35&limit=1" | jq
 ```
 
 ---
-
-Cela est aussi visible lorque qu'on liste les véhicules
-
-```bash
-curl localhost:8080/vehicles | jq .
-```
 
 ```json
 {
   "vehicles": [
     {
-      "id": 1,
-      "shortcode": "abbccc",
-      "battery": 12,
+      "id": 2,
+      "shortcode": "loin",
+      "battery": 80,
       "position": {
-        "longitude": 53.43, // <- devrait etre 43.43
-        "latitude": 43.43   // <- devrait etre 53.43
+        "longitude": 48.86,
+        "latitude": 2.34
       }
     }
   ]
 }
 ```
 
-- Cela proviens certainement d'un bout de code utilisé en commun entre le `ListVehiclesController` et le `CreateVehicleController`
-- Nous n'avons rien vu lors de l'écriture des tests unitaires du `ListVehiclesController`
-- 🎓 Exercice: Avec ces informations, pouvez vous trouver la / les lignes problèmatiques?
+- Le véhicule le plus proche de Paris serait... au large de la Somalie 🌊
+- Pourtant, les positions répondues par l'API sont correctes!
+- Regardons ce qui est réellement stocké en base de données
+
+```bash
+docker exec -it vehicle-database psql -U vehicle -c \
+  "SELECT shortcode, ST_AsText(position) FROM vehicle_server.vehicles;"
+```
+
+```
+ shortcode |     st_astext
+-----------+-------------------
+ pari      | POINT(48.86 2.34)
+ loin      | POINT(2.34 48.86)
+```
+
+💡 Un point s'écrit `POINT(longitude latitude)`
 
 ---
 
-- La fonction `newVehicleFromRow` mélange la longitude avec la latitude (L90-91)
-- Essayons d'écrire un test d'intégration pour que cela ne se reproduise plus!
-- Une fois le test écrit, on peut coriger le code
-- Nous allons écrire un test sur la fonctionnalité "trouver les vehicules les plus proches"
-  - `GET /vehicles?lat=xxx&long=xxx&limit=10`
+## 🎓 Exercice: Trouvez les lignes problématiques
+
+- En base, la latitude et la longitude sont inversées
+- ...mais l'API nous répond les bonnes valeurs 🤯
+- Comment est-ce possible? Quelles sont la / les lignes problématiques?
+- 💡 Suivez le chemin d'une position: `CreateVehicleController` ➡️ `VehicleStore` ➡️ base de données ➡️ `VehicleStore` ➡️ réponse HTTP
+
+---
+
+## ✅ Solution: Trouvez les lignes problématiques
+
+- `./src/controller/create.js` (L22-23): le controlleur inverse latitude et longitude **avant d'écrire** en base
+- `./src/store/vehicle.js` (L65-66): la fonction `newVehicleFromRow` les inverse à nouveau **à la lecture**
+- ➡️ **Deux bugs qui se compensent**: les réponses de l'API semblent justes, mais les données en base sont fausses...
+  - ...et la recherche par proximité, faite par la base de données, aussi!
+- 💡 La requête SQL de recherche, elle, est correcte: c'est la donnée **écrite** par le controlleur qui est fausse
+
+---
+
+## Pourquoi nos tests unitaires n'ont rien vu?
+
+- Notre test du `CreateVehicleController` utilise `longitude: 45` et `latitude: 45`: impossible de détecter une inversion!
+  - 💡 Choisissez des données de test **discriminantes**
+- Le `VehicleStore` est bouchonné: l'aller-retour avec la base de données n'est jamais testé
+- Chaque composant semble fonctionner... c'est leur **assemblage** qui est faux
+- ➡️ Écrivons des tests d'intégration pour que cela ne se reproduise plus!
+- Une fois les tests écrits, on pourra corriger le code
 
 ---
 
@@ -517,19 +530,23 @@ Pour nous simplifier la tấche, on se propose d'utiliser les librairies suivant
 
 ## Mise en place de notre test d'intégration
 
-On crée le fichier `src/app.test.ts` avec le contenu suivant
+On crée le fichier `src/app.test.js` avec le contenu suivant
 
-```ts
-{{< snippet src="snippets/it-boilerplate.ts" >}}
+```js
+{{< snippet src="snippets/it-boilerplate.js" >}}
 ```
 
 Essayez ensuite de lancer `npm run test`
 
-## 🎓 Exercice: Complétez le test d'intégration
+---
 
-- Avec le jeu de données suivant
+## 🎓 Exercice: Testez la recherche de véhicules
 
-```ts
+Premier test: la fonctionnalité "trouver les véhicules les plus proches" (`GET /vehicles?latitude=xxx&longitude=xxx&limit=xxx`)
+
+- Avec le jeu de données suivant, inséré **directement en base** (donc avec des positions correctes!)
+
+```js
 await dbConn.query(
   `INSERT INTO vehicle_server.vehicles (shortcode, battery, position) VALUES
     ('abcd', 94, ST_GeomFromText('POINT(-71.060316 48.432044)')),
@@ -541,17 +558,76 @@ await dbConn.query(
 
 ---
 
-- Lancez une requête `GET /vehicles` notre app en utilisant supertest
-- Et validez que la liste de véhicules répondus est correcte
-- Une fois que votre test échoue d'une facon attendue, vous pouvez enfin corriger le bug
+- Lancez avec supertest une requête cherchant les **2** véhicules les plus proches du point `latitude=49`, `longitude=-74`
+  - ⚠️ Le serveur lit les coordonnées avec `parseInt`: utilisez des valeurs entières!
+- Validez:
+  - **l'ordre** des véhicules répondus (`ghij` puis `abcd`): la recherche par proximité fonctionne
+  - **les positions** répondues: la lecture depuis la base fonctionne
+- Une fois que votre test échoue d'une facon attendue, vous pouvez corriger `newVehicleFromRow`
 - [Voici un exemple d'utilisation de supertest](https://github.com/ladjs/supertest/blob/master/README.md?plain=1#L160)
 
 ---
 
-## ✅ Solution: Complétez le test d'intégration
+## ✅ Solution: Testez la recherche de véhicules
 
-```ts
-{{< snippet src="snippets/it-boilerplate.ts" tags="testgetbody" >}}
+```js
+{{< snippet src="snippets/it-boilerplate.js" tags="testgetbody" >}}
+```
+
+- Avant correction, seules les **positions** sont fausses: les données insérées en SQL sont correctes, et la requête de recherche aussi
+- Corriger `newVehicleFromRow` suffit donc à faire passer ce test au vert
+
+---
+
+## Est-ce terminé?
+
+Notre test `GET /vehicles` passe au vert 🎉... Rejouons notre scénario de Paris, sur une base vide:
+
+```bash
+curl \
+    -H "Content-Type: application/json" \
+    --data '{"shortcode":"pari", "battery": 80, "latitude": 48.86, "longitude": 2.34}' \
+    localhost:8080/vehicles | jq
+```
+
+```json
+{
+  "vehicle": {
+    "id": 1,
+    "shortcode": "pari",
+    "battery": 80,
+    "position": {
+      "longitude": 48.86, // <- devrait etre 2.34
+      "latitude": 2.34    // <- devrait etre 48.86
+    }
+  }
+}
+```
+
+- Le bug du controlleur n'est plus masqué par celui de `newVehicleFromRow`!
+- Et si l'on recrée aussi `loin`, la recherche près de Paris renvoie **toujours** `loin`: les données sont toujours mal écrites en base
+- Notre test `GET` insère ses données directement en base: il ne teste pas le chemin d'écriture
+
+---
+
+## 🎓 Exercice: Testez la création de véhicules
+
+Ajoutez un second test `POST /vehicles` dans `src/app.test.js`
+
+- Envoyez une requête de création avec supertest (💡 `request(app).post(...).send(...)`)
+- Validez la réponse HTTP (status et véhicule répondu)
+- Validez aussi **l'effet de bord**: ce qui est réellement stocké en base de données
+  - 💡 `ST_X(position)` et `ST_Y(position)` permettent de lire la longitude et la latitude d'un point
+- ⚠️ Utilisez une latitude et une longitude **différentes**!
+- Une fois que votre test échoue d'une façon attendue, corrigez le `CreateVehicleController`
+- 💡 Les véhicules déjà mal enregistrés dans votre base de développement resteront faux: supprimez-les (ou recréez la base)
+
+---
+
+## ✅ Solution: Testez la création de véhicules
+
+```js
+{{< snippet src="snippets/it-boilerplate.js" tags="postonly,testpostbody" >}}
 ```
 
 ---

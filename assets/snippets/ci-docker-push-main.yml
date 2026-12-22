@@ -1,6 +1,6 @@
 # ...
     steps:
-      # ... npm run build
+      # ... npm ci
       # ... npm run lint
       # ... npm run test
       # ... Tag release!

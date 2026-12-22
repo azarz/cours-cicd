@@ -40,7 +40,7 @@ Un cas d'utilisation majeur est de permettre aux utilisateurs de trouver un véh
 ## Contexte (4/4)
 
 * Voi est entrain de reconstruire cette fonctionnalité et à décidé de sous-traiter le développement de ce projet à l'école...
-* Une équipe technique de **Voi** avait commencé l'implémentation du serveur, et vous à mis à disposition une archive [ici](https://cicd-lectures.github.io/assets/vehicle-server.tar.gz), contenant le code source du projet.
+* Une équipe technique de **Voi** avait commencé l'implémentation du serveur, et vous à mis à disposition une archive [ici](https://azarz.github.io/cours-cicd/assets/vehicle-server.tar.gz), contenant le code source du projet.
 
 ---
 
@@ -50,7 +50,7 @@ Un cas d'utilisation majeur est de permettre aux utilisateurs de trouver un véh
 cd /workspace/devenv
 
 # Téléchargez le projet sur votre environnement de développement
-curl -sSLO https://cicd-lectures.github.io/assets/vehicle-server.tar.gz
+curl -sSLO https://azarz.github.io/cours-cicd/assets/vehicle-server.tar.gz
 
 # Décompresser et extraire l'archive téléchargée
 tar xvzf ./vehicle-server.tar.gz
@@ -75,17 +75,17 @@ A partir de la vous pouvez ouvrir le fichier `README.md` et commencer à suivre 
 - Le projet ne fonctionne pas complètement,
   - delete répond une erreur 😭
   - create accepte un shortcode de 6 caractères, et en demande 4 !
-- On lance le js directement depuis `dist`... mais on ne sait pas le générer !
+- Aucune indication sur la version de NodeJS à utiliser pour lancer le serveur !
 
 ---
 
 ## 🎓 Exercice : Initialisez un dépôt git
 
-- Supprimez les répertoires `dist`, `node_modules` et l'archive
-- Mettez en place un fichier `.gitignore` qui vous évitera de comitter `dist/` et `node_modules`!
+- Supprimez le répertoire `node_modules` et l'archive
+- Mettez en place un fichier `.gitignore` qui vous évitera de comitter `node_modules`!
   - 💡[doc](https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files)
 - Initialisez un dépôt git dans le répertoire
-- Créez un premier commit, avec uniquement le code source Typescript
+- Créez un premier commit, avec uniquement le code source Javascript
 
 ---
 
@@ -94,7 +94,7 @@ A partir de la vous pouvez ouvrir le fichier `README.md` et commencer à suivre 
 ```bash
 # Suppression des fichiers générés
 rm -f /workspace/vehicle-server.tar.gz
-rm -rf ./dist ./node_modules
+rm -rf ./node_modules
 
 # Création et édition du fichier .gitignore
 code .gitignore
@@ -113,14 +113,13 @@ Contenu du fichier `.gitignore`
 
 ```
 node_modules/
-dist/
 ```
 
 ---
 
 ## Checkpoint 🎯
 
-- Vous avez récupéré un projet typescript qui semble fonctionner...
+- Vous avez récupéré un projet Javascript qui semble fonctionner...
   - ..mais pas vraiment à l'état de l'art.
 
 - Application des chapitres précédents : vous avez initialisé un projet `git` local
