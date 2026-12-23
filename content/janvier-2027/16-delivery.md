@@ -34,7 +34,7 @@ Si vous n'avez pas déjà un compte sur le [Docker Hub](https://hub.docker.com/)
 
 ## 🎓 « Taguez » et déployez la version 1.0.0
 
-- Depuis GitPod, créez un tag git local `1.0.0`
+- Depuis votre terminal local, créez un tag git local `1.0.0`
   - 💡 `git tag 1.0.0 -a -m "Première release 1.0.0, mode manuel"`
 
 - Fabriquez l'image Docker avec le tag (Docker) 1.0.0

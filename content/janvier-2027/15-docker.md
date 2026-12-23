@@ -105,7 +105,7 @@ CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                 
 - Affichez les "logs" du conteneur (==traces d'exécution écrites sur le stdout + stderr de la commande conteneurisée)
   - 💡 `docker container logs  --help` ou [Documentation en ligne](https://docs.docker.com/engine/reference/commandline/container_logs/)
 
-- Comparez les versions de Linux de Gitpod et du conteneur
+- Comparez les versions de Linux de votre poste et du conteneur
   - Regardez le contenu du fichier `/etc/os-release`
   - 💡 `docker container exec`
 
@@ -220,7 +220,7 @@ représentant une application auto-suffisante.
 
 ## 🤔 Pourquoi fabriquer sa propre image ?
 
-Essayez ces commandes dans Gitpod :
+Essayez ces commandes dans votre terminal local :
 
 ```bash
 cat /etc/os-release
@@ -243,7 +243,7 @@ docker container run --rm --tty --interactive ubuntu:24.04 git --version
 ## 🎓 Fabriquer sa première image
 
 - **But :** fabriquer une image Docker qui contient `git`
-- Dans VSCode, créez un nouveau dossier `/workspace/devenv/docker-git/`
+- Dans VSCode, créez un nouveau dossier `~/workspace/devenv/docker-git/`
 - Dans ce dossier, créer un fichier `Dockerfile` avec le contenu ci-dessous :
 
 ```Dockerfile
@@ -260,7 +260,7 @@ RUN apt-get update && apt-get install --yes --no-install-recommends git
 ## ✅ Fabriquer sa première image
 
 ```bash
-mkdir -p /workspace/devenv/docker-git/ && cd /workspace/devenv/docker-git/
+mkdir -p ~/workspace/devenv/docker-git/ && cd ~/workspace/devenv/docker-git/
 
 cat <<EOF >Dockerfile
 FROM ubuntu:24.04

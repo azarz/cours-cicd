@@ -47,7 +47,7 @@ Un cas d'utilisation majeur est de permettre aux utilisatrices et aux utilisateu
 ## Prise en Main du Projet
 
 ```bash
-cd /workspace/devenv
+mkdir -p ~/workspace/devenv && cd ~/workspace/devenv
 
 # Téléchargez le projet sur votre environnement de développement
 curl -sSLO https://azarz.github.io/cours-cicd/assets/vehicle-server.tar.gz
@@ -93,7 +93,7 @@ cd ./vehicle-server
 
 ```bash
 # Suppression des fichiers générés
-rm -f /workspace/vehicle-server.tar.gz
+rm -f ~/workspace/devenv/vehicle-server.tar.gz
 rm -rf ./node_modules
 
 # Création et édition du fichier .gitignore

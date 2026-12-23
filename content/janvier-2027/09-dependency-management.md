@@ -104,7 +104,7 @@ Mais le pire, c'est que c'est un problème récursif ! Nos dépendances ont auss
 
 ## 🎓 Exercice: Initialisez un nouveau paquet NPM
 
-- Dans le répertoire `/workspace/devenv/vehicle-server`
+- Dans le répertoire `~/workspace/devenv/vehicle-server`
   - Lancez la commande `npm init`
   - Répondez aux questions posées
 - Observez ensuite le fichier généré

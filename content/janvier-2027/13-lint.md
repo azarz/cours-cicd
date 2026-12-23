@@ -45,7 +45,7 @@ function getDiscount(user) {
 
 - Ce code se charge sans aucune erreur : JavaScript n'a pas de compilateur pour nous prévenir !
 - Il est pourtant **faux**:
-  - `=` au lieu de `===`: on **assigne** `isPremium` au lieu de le comparer, la condition est toujours vraie
+  - `=` au lieu de `===` : on **assigne** `isPremium` au lieu de le comparer, la condition est toujours vraie
   - `discont` n'existe pas: le programme plantera... mais seulement à l'exécution, en production 💥
 - ➡️ Le linter est notre premier filet de sécurité, avant même d'exécuter le code !
 
