@@ -60,12 +60,6 @@ On parle de **SUT**, System Under Test.
 
 ---
 
-## Tests et Jabbascript
-
-{{< figure src="/images/jabbascript.jpg" >}}
-
----
-
 - JavaScript ne fournit pas de framework de test complet : il nous faut en installer un nous-mêmes.
 - On se propose d'utiliser [Jest](https://jestjs.io)
 - Permet de décrire des tests, de faire des assertions et de définir des mocks simplement, tout-en-un !

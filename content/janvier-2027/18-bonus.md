@@ -13,7 +13,7 @@ weight = 200
 ## Git + + + + +
 
 * git rebase (avec -i ❤️)
-* git commit --amend
+* `git commit --amend`
 * git add -p
 * git revert
 * git reflog
@@ -33,14 +33,5 @@ weight = 200
 
 - Mettez en place un fichier Docker Compose qui lance votre serveur et sa base de données !
 
----
-
-## AMA (Ask Me About)
-
-* Infrastructure & Cloud ?
-* Monitoring et observabilité ?
-* Open Source ?
-* Career ? Remote Work ?
-* ... ?
 
 {{% /section %}}
