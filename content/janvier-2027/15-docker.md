@@ -12,7 +12,7 @@ Rappels et remise à niveau
 
 ---
 
-## Quel est le problème résolu par docker?
+## Quel est le problème résolu par Docker ?
 
 {{< figure src="/images/matrixfromhell.jpg" >}}
 
@@ -26,7 +26,7 @@ L'IT n'est pas la seule industrie à résoudre des problèmes...
 
 ---
 
-## ✅ Solution: Le conteneur intermodal
+## ✅ Solution : le conteneur intermodal
 
 {{< figure src="/images/blue-shipping-container.png" >}}
 
@@ -46,7 +46,7 @@ L'IT n'est pas la seule industrie à résoudre des problèmes...
 
 ---
 
-##  VMs && Conteneurs
+## VMs et conteneurs
 
 {{< figure src="/images/cont-vm-not-excl.png" >}}
 
@@ -75,12 +75,12 @@ docker container ls --all
 
 * Un service "Docker Engine" tourne en tâche de fond et publie une API REST
 * La commande `docker run ...` a envoyé une requête `POST` au service
-* Le service a télécharge une **Image** Docker depuis le registre **DockerHub**,
-* Puis a exécuté un **conteneur** basé sur cette image
+* Le service a téléchargé une **image** Docker depuis le registre **Docker Hub**.
+* Puis, il a exécuté un **conteneur** basé sur cette image.
 
 ---
 
-## ✅ Solution : Où est mon conteneur ?
+## ✅ Solution : où est mon conteneur ?
 
 Le conteneur est toujours présent dans le "Docker Engine" même en étant arrêté
 
@@ -148,17 +148,17 @@ docker container inspect \
 
 ---
 
-## 🎓 Exercice : Accéder au serveur web via un port publié
+## 🎓 Exercice : accéder au serveur web via un port publié
 
 - **But :** Créez un nouveau conteneur `webserver-public` accessible publiquement
 
-- Utilisez le port `8080` publique
+- Utilisez le port public `8080`.
 - 💡 Flag `--publish` pour `docker container run`
 - 💡 `curl http://localhost:8080` devrait répondre
 
 ---
 
-## ✅ Solution : Accéder au serveur web via un port publié
+## ✅ Solution : accéder au serveur web via un port publié
 
 ```bash
 docker container run --detach --name=webserver-public --publish 8080:80 nginx
@@ -181,13 +181,13 @@ curl http://localhost:8080
 - 🎓 Cherchez l'image `hello-world` pour en voir la page de documentation
   - 💡 pas besoin de créer de compte pour ça
 
-- Il existe d'autre "registres" en fonction des besoins (GitHub GHCR, Google Artifact Registry, etc.)
+- Il existe d'autres "registres" en fonction des besoins (GitHub GHCR, Google Artifact Registry, etc.).
 
 ---
 
 ## 🤔 Que contient "hello-world" ?
 
-- C'est une "image" de conteneur, c'est à dire un modèle (template)
+- C'est une "image" de conteneur, c'est-à-dire un modèle (template)
 représentant une application auto-suffisante.
   - On peut voir ça comme un "paquetage" autonome
 
@@ -291,7 +291,7 @@ docker container run --rm docker-git:latest git --version
 
 ---
 
-## Conventions de nommage : Exemples
+## Conventions de nommage : exemples
 
 - `ubuntu:20.04` => `registry.docker.com/library/ubuntu:20.04`
 - `dduportal/docker-asciidoctor` => `registry.docker.com/dduportal/docker-asciidoctor:latest`
@@ -378,21 +378,21 @@ docker container run --rm docker-git:1.1.0 git config --get init.defaultBranch
 
 ---
 
-Bon... pourquoi je vous embête avec tout ça?
+Bon... pourquoi je vous embête avec tout ça ?
 
 ---
 
-## Docker est un moyen idéal de livrer notre application!
+## Docker est un moyen idéal de livrer notre application !
 
 - Notre application à besoin:
-  - De NodeJS en version 26.x
+  - De Node.js en version 26.x
   - De nos dépendances de production
   - De notre code source pour s'exécuter
-- Docker nous permet de packager tout ça en une seule image!
+- Docker nous permet de packager tout ça en une seule image !
 
 ---
 
-## 🎓 Construire une Image du Vehicle Server
+## 🎓 Construire une image du vehicle-server
 
 - A partir de l'image de base [NodeJS](https://hub.docker.com/_/node) une image du vehicle-server
 - Il vous faut copier les sources avec l'instruction [COPY](https://docs.docker.com/reference/dockerfile/)
@@ -414,7 +414,7 @@ docker run \
 
 ---
 
-## ✅ Construire une Image du Vehicle Server
+## ✅ Construire une image du vehicle-server
 
 ```Dockerfile
 FROM node:26-alpine3.25
@@ -427,43 +427,43 @@ ENTRYPOINT ["node", "/app/src/index.js"]
 
 ---
 
-## Qu'avons nous construit?
+## Qu'avons-nous construit ?
 
 - On part d'une image de base avec NodeJS
 - On copie l'intégralité de nos sources dedans
-- On Installe nos dépendances
+- On installe nos dépendances.
 
 ---
 
-## Est-ce que c'est efficace?
+## Est-ce que c'est efficace ?
 
 - L'image finale fait ~273Mb
-- Mais on embarque toutes nos dépendances (y compris celles de dev!) et nos fichiers de configurations!
+- Mais on embarque toutes nos dépendances (y compris celles de dev !) et nos fichiers de configuration !
 - On peut faire plus léger en utilisant
-  - Le [multi stage build de Docker](https://docs.docker.com/build/building/multi-stage/) qui nous permets de faire plusieurs étapes dans la création de notre image!
-  - Les fonctionalité de npm pour installer seulement les dépendances de production!
+  - Le [multi-stage build de Docker](https://docs.docker.com/build/building/multi-stage/), qui nous permet de faire plusieurs étapes dans la création de notre image !
+  - Les fonctionnalités de npm pour installer seulement les dépendances de production !
 
 ---
 
-## Multi-Stage build kesako?
+## Multi-stage build, qu'est-ce que c'est ?
 
 - Cela permet d'avoir plusieurs instructions `FROM` dans un Dockerfile, qui vont créer plusieurs images intermédiaires
-- On peut nommer nos étapes en utilisat `FROM xxx AS <stage name>`
+- On peut nommer nos étapes en utilisant `FROM xxx AS <stage name>`.
 - On peut récupérer des fichiers d'une étape précédente en utilisant `COPY --from <stage name> /path1 /path`
-- Seule la dernière étape du `Dockerfile` est taggée!
+- Seule la dernière étape du `Dockerfile` est taguée !
 
 ---
 
-## 🎓 Optimiser l'Image du Vehicle Server
+## 🎓 Optimiser l'image du vehicle-server
 
-En partant de votre Dockerfile, creez un build en deux étapes:
+En partant de votre Dockerfile, créez un build en deux étapes :
 
 - **1.**: Une étape qui installe uniquement les dépendances de production, à partir du `package-lock.json` (💡 `npm ci --omit=dev`)
 - **2.**: Une étape qui copie uniquement le répertoire `node_modules` depuis l'étape précédente, ainsi que le code source de l'application (`src/`).
 
 ---
 
-## ✅ Optimiser l'Image du Vehicle Server
+## ✅ Optimiser l'image du vehicle-server
 
 ```Dockerfile
 FROM node:26-alpine3.25 AS deps
@@ -480,7 +480,7 @@ COPY ./src /app/src
 ENTRYPOINT ["node", "/app/src/index.js"]
 ```
 
-Quelle est la taille de l'image?
+Quelle est la taille de l'image ?
 
 ---
 
@@ -489,8 +489,8 @@ Quelle est la taille de l'image?
 - Une image Docker fournit un environnement de système de fichier auto-suffisant (application, dépendances, binaires, etc.) comme modèle de base d'un conteneur
 - On peut spécifier une recette de fabrication d'image à l'aide d'un `Dockerfile` et de la commande `docker image build`
 - Les images Docker ont une convention de nommage permettant d'identifier les images très précisément
-- Nous avons maintenant une image Docker pour distribuer notre serveur!
+- Nous avons maintenant une image Docker pour distribuer notre serveur !
 
-Une fois que votre image fonctionne, vous pouvez ouvrir une PR avec ce Dockerifle et la merger
+Une fois que votre image fonctionne, vous pouvez ouvrir une PR avec ce Dockerfile et la merger.
 
 {{% /section %}}

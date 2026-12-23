@@ -12,7 +12,7 @@ Remise à niveau / Rappels
 
 ---
 
-## CLI?
+## CLI ?
 
 - 🇬🇧 CLI == "Command Line Interface"
 - 🇫🇷 "Interface de Ligne de Commande"
@@ -21,7 +21,7 @@ Remise à niveau / Rappels
 
 {{< figure src="/images/read-eval-print-loop.png" >}}
 
-C'est un programme qui accepte une commande en entrée et retourne un resultat.
+C'est un programme qui accepte une commande en entrée et retourne un résultat.
 <br/>
 <br/>
 Nous allons utiliser `bash`
@@ -57,8 +57,9 @@ man <commande> # Commande 'man' avec comme argument le nom de ladite commande
 🎓 Essayez avec `ls`, cherchez le mot `color`
 
 {{% small %}}
-- 💡 La majorité des commandes fournit également une option (`--help`), un flag (`-h`)  ou un argument (`help`)
+- 💡 La majorité des commandes fournit également une option (`--help`), un flag (`-h`)  ou un argument (`help`).
 - ... en dernier recours Google c'est pratique aussi !
+- ... ... en ultime recours, les LLM sont pratiques aussi.
 {{% /small %}}
 
 ---
@@ -77,7 +78,7 @@ Dans un terminal Unix/Linux/WSL :
 </br>
 </br>
 
-🎓 Essayez-les ! (Notamment `CTRL + R` et `Tab`)
+🎓 Essayez-les ! (Notamment `CTRL + R` et `Tab`.)
 
 ---
 
@@ -88,7 +89,7 @@ Dans un terminal Unix/Linux/WSL :
 - `ls` : Lister le contenu du répertoire courant
   - 🎓 Options `-a` et `-l` ?
 - `cd` : Changer de répertoire
-  - 🎓 Sans argument : que se passe t'il ?
+  - 🎓 Sans argument : que se passe-t-il ?
 - `cat` : Afficher le contenu d'un fichier
   - 🎓 Essayez avec plusieurs arguments
 - `mkdir` : créer un répertoire
@@ -120,12 +121,12 @@ Dans un terminal Unix/Linux/WSL :
 
 ---
 
-## Chemins de l'arborescense
+## Chemins de l'arborescence
 
 - Pour référencer un endroit dans l'arbre, on utilise un **chemin**
 - Deux types de chemins :
-  - **Absolu** (depuis la racine): Commence par `/` (Ex. `/usr/bin`)
-  - Sinon c'est **relatif** (e.g. depuis le dossier courant) (Ex `./bin` ou `local/bin/`)
+  - **Absolu** (depuis la racine) : commence par `/` (ex. `/usr/bin`)
+  - Sinon, c'est **relatif** (ex. depuis le dossier courant) (ex. `./bin` ou `local/bin/`)
 
 ---
 
@@ -141,14 +142,14 @@ Dans un terminal Unix/Linux/WSL :
 - On peut changer le répertoire courant de l'interpréteur de commande avec `cd` (change directory)
 
 ```bash
-cd /usr/bin # Change le repertoire courant par /usr/bin : on se déplace dans l'arbre
+cd /usr/bin # Change le répertoire courant en /usr/bin : on se déplace dans l'arbre
 ```
 
 <br>
 
 ---
 
-🎓 Dans quel repertoire nous emmène cette succession de commandes?
+🎓 Dans quel répertoire nous emmène cette succession de commandes ?
 
 ```bash
 cd /usr/bin
@@ -158,13 +159,13 @@ cd ./workspaces
 
 ---
 
-- `~` (tilde) c'est un raccourci vers le dossier "home" de l'utilisateur courant
+- `~` (tilde) c'est un raccourci vers le dossier "home" de l'utilisateurice courant·e
   - 🎓 `ls -l ~`
 - `-` (minus) raccourci pour revenir au dernier répertoire visité (`cd -`)
 
 ---
 
-Toutes les commandes sont sensible à la casse (majuscules/minuscules) et aux espaces
+Toutes les commandes sont sensibles à la casse (majuscules/minuscules) et aux espaces.
 
 ```bash
 ls -l /bin
@@ -176,7 +177,7 @@ ls -d ~/accent\ tue
 
 ---
 
-## Un language (?)
+## Un langage (?)
 
 - Support des variables
 
@@ -188,7 +189,7 @@ MA_VARIABLE="Salut tout le monde"
 echo "${MA_VARIABLE}"
 ```
 
-- Evaluation d'une sous commande
+- Évaluation d'une sous-commande
 
 ```bash
 echo ">> Contenu de /tmp :\n$(ls /tmp)"
@@ -202,7 +203,7 @@ echo ">> Contenu de /tmp :\n$(ls /tmp)"
 
 - Chaque exécution de commande renvoie un code de retour (🇬🇧 "exit code")
   - Nombre entier entre 0 et 255 (en [POSIX]("https://en.wikipedia.org/wiki/POSIX"))
-- Ce code indique si la commande s'exécutée avec succes ou non
+- Ce code indique si la commande s'est exécutée avec succès ou non.
 - Code accessible dans la variable *éphémère* `$?` :
 
 ```bash
@@ -223,7 +224,7 @@ echo $?
 {{< figure src="/images/cli-ios.png" >}}
 
 - Un programme peut consommer des données sur son entrée standard `stdin` (fd=0)
-- Un programme peut genérer des données sur sa sortie standard `stdout` (fd=1)
+- Un programme peut générer des données sur sa sortie standard `stdout` (fd=1)
 - Ou en cas d'erreur données sur sa sortie d'erreur `stderr` (fd=2)
 
 ---
@@ -268,16 +269,16 @@ ls -l /bin | grep "d" --color=auto
 
 ## Exécution de programmes
 
-- Les commandes sont des fichier binaires exécutables
-- Fichier se trouvant dans l'arborescense de fichier du système
-- Pourtant nous indiquons pas de chemin quand on appelle une commande?
+- Les commandes sont des fichiers binaires exécutables.
+- Ces fichiers se trouvent dans l'arborescence du système.
+- Pourtant, nous n'indiquons pas de chemin quand on appelle une commande ?
 
- 🤔 Comment l'interpréteur retrouve quel fichier exécuter a partir d'un simple nom?
+ 🤔 Comment l'interpréteur retrouve-t-il le fichier à exécuter à partir d'un simple nom ?
 
 ---
 
 - La variable d'environnement `$PATH` liste les dossiers dans lesquels chercher les binaires
-- L'interpréteur cheche le premier binaire qui porte le nom dans les répertoires contenus dans PATH
+- L'interpréteur cherche le premier binaire portant ce nom dans les répertoires listés dans `PATH`.
 
 ```bash
 echo "${PATH}" # Affiche la valeur de PATH
@@ -287,13 +288,13 @@ command -v cat # équivalent de "which cat"
 ls -l "$(command -v cat)"
 ```
 
-💡 Penser a Vérifier cette variable quand une commande fraîchement installée n'est pas trouvée
+💡 Pensez à vérifier cette variable quand une commande fraîchement installée n'est pas trouvée.
 
 ---
 
 ## Checkpoint 🎯
 
-Nous avons vu:
+Nous avons vu :
 
 - Le fonctionnement de l'interpréteur de commande `bash`
 - Les raccourcis utiles (`CTRL+R` et `TAB`)

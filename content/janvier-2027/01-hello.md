@@ -21,14 +21,14 @@ weight = 20
 
 ---
 
-## A propos du cours
+## À propos du cours
 
 * Alternance de théorie et de pratique pour être le plus interactif possible
 * Reproductible à la maison, pensé dans le contexte du "Covid à la maison"
 * Contenu entièrement libre et open-source.
   * Le code source est visible [ici](https://github.com/azarz/cours-cicd)
-* Le cours va donner lieu a un projet en guise d'evaluation.
-  * Les details vous seront donnés en fin de cours.
-* Utilisation de l'IA générative : adaptation du cours de 2026 pour supprimer les références à TypeScript et les traduire en JavaScript vanilla.
+* Le cours va donner lieu à un projet en guise d'évaluation.
+  * Les détails vous seront donnés en fin de cours.
+* Utilisation de l'IA générative : adaptation du cours de 2026 pour supprimer les références à TypeScript et les traduire en JavaScript vanilla, correction orthographique.
 
 {{% /section %}}

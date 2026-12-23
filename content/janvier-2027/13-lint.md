@@ -12,11 +12,11 @@ weight = 140
 
 ---
 
-## Pourquoi faire de l'analyse statique?
+## Pourquoi faire de l'analyse statique ?
 
 - **Objectif**: améliorer les capacités de notre CI à détecter des problèmes
-  - Plus on détecte des problèmes tôt, moins ils seront couteux!
-- Un `linter` est un programme qui parcours une base de code à la recherche d'erreurs sans exécuter le programme
+  - Plus on détecte les problèmes tôt, moins ils seront coûteux !
+- Un `linter` est un programme qui parcourt une base de code à la recherche d'erreurs sans exécuter le programme.
 - Ces outils permettent de détecter de nombreuses erreurs de types variés
 - Ils permettent de garantir aussi une utilisation uniforme du langage dans une base de code
 
@@ -43,11 +43,11 @@ function getDiscount(user) {
 }
 ```
 
-- Ce code se charge sans aucune erreur: Javascript n'a pas de compilateur pour nous prévenir!
+- Ce code se charge sans aucune erreur : JavaScript n'a pas de compilateur pour nous prévenir !
 - Il est pourtant **faux**:
   - `=` au lieu de `===`: on **assigne** `isPremium` au lieu de le comparer, la condition est toujours vraie
   - `discont` n'existe pas: le programme plantera... mais seulement à l'exécution, en production 💥
-- ➡️ Le linter est notre premier filet de sécurité, avant même d'exécuter le code!
+- ➡️ Le linter est notre premier filet de sécurité, avant même d'exécuter le code !
 
 ---
 
@@ -63,21 +63,21 @@ function getDiscount(user) {
 
 ---
 
-## 🎓 Exercice : Mettez en place ESLint dans votre projet
+## 🎓 Exercice : mettez en place ESLint dans votre projet
 
 Dans une nouvelle branche, à jour de `main`, de votre dépot `vehicle-server`
 
 - Mettez en place `eslint` en suivant le [guide de mise en place](https://eslint.org/docs/latest/use/getting-started)
 - On souhaite activer les règles recommandées (`js/recommended`)
-- ⚠️ Notre projet utilise des modules CommonJS (`require`), et s'exécute avec NodeJS: pensez à le déclarer dans la configuration!
+- ⚠️ Notre projet utilise des modules CommonJS (`require`) et s'exécute avec Node.js : pensez à le déclarer dans la configuration !
   - 💡 [`sourceType`](https://eslint.org/docs/latest/use/configure/language-options) et le paquet [`globals`](https://www.npmjs.com/package/globals)
-- On souhaite aussi que `npm run lint` excécute l'analyse statique sur le code source du projet (`./src`)!
-- Corrigez éventuellement les erreurs et warnings rapportées
-  - 💡eslint peut corriger certaines erreurs automatiquement! (`npx eslint --help`?)
+- On souhaite aussi que `npm run lint` exécute l'analyse statique du code source du projet (`./src`) !
+- Corrigez éventuellement les erreurs et avertissements signalés.
+  - 💡 ESLint peut corriger certaines erreurs automatiquement ! (`npx eslint --help` ?)
 
 ---
 
-## ✅ Solution : Mettez en place ESLint dans votre projet
+## ✅ Solution : mettez en place ESLint dans votre projet
 
 1. On ajoute les dépendances de développement au package npm du projet
 
@@ -102,7 +102,7 @@ export default defineConfig([
       sourceType: 'commonjs',
       globals: {
         ...globals.node,
-        ...globals.jest, // Utile plus tard pour nos fichiers de tests!
+        ...globals.jest, // Utile plus tard pour nos fichiers de tests !
       },
     },
   },
@@ -132,13 +132,13 @@ npm run lint
 
 ---
 
-## 🎓 Exercice : Ouvrez une PR qui rajoute l'execution du lint à votre workflow de CI
+## 🎓 Exercice : ouvrez une PR qui ajoute l'exécution du lint à votre workflow de CI
 
-Nous voulons maintenant que le workflow de CI excécute le lint après l'installation des dépendances
+Nous voulons maintenant que le workflow de CI exécute le lint après l'installation des dépendances.
 
 ---
 
-## ✅ Solution : Ouvrez une PR qui rajoute l'execution du lint à votre workflow de CI
+## ✅ Solution : ouvrez une PR qui ajoute l'exécution du lint à votre workflow de CI
 
 1. On crée un commit rajoutant les outils de lint et leur configuration
 2. On rajoute un autre commit qui rajoute un `step` executant `npm run lint` dans le workflow de CI
@@ -159,7 +159,7 @@ Nous avons vu:
 - L'analyse statique détecte des problèmes sans exécuter le code, un atout précieux en Javascript où aucun compilateur ne vérifie notre code
 - Cela permet de détecter des problèmes et d'assurer une bonne utilisation du langage
 - Nous avons mis en place ESLint
-- Et notre workflow vérifie que notre base de code respecte toutes les règles de lint!
-- ➡️ Si le CI est vert, vous pouvez merger votre PR!
+- Et notre workflow vérifie que notre base de code respecte toutes les règles de lint !
+- ➡️ Si le CI est vert, vous pouvez merger votre PR !
 
 {{% /section %}}

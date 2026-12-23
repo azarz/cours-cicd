@@ -10,11 +10,11 @@ weight = 180
 
 ---
 
-Nous sommes prêts, il est grand temps de livrer notre v1.0.
+La préparation est terminée : il est grand temps de livrer notre v1.0.
 
 ---
 
-...mais c'est quoi l'objectif de notre livraison déjà?
+... mais quel est déjà l'objectif de notre livraison ?
 
 ---
 
@@ -32,28 +32,28 @@ Si vous n'avez pas déjà un compte sur le [Docker Hub](https://hub.docker.com/)
 
 ---
 
-## 🎓 "Taguez" et déployez la version 1.0.0
+## 🎓 « Taguez » et déployez la version 1.0.0
 
 - Depuis GitPod, créez un tag git local `1.0.0`
   - 💡 `git tag 1.0.0 -a -m "Première release 1.0.0, mode manuel"`
 
 - Fabriquez l'image Docker avec le tag (Docker) 1.0.0
   - 💡 `npm run package` ?
-    - npm accepte les variables d'environment!
+    - npm accepte les variables d'environnement !
 
 - Publiez l'image sur le DockerHub
   - 💡 Vous devez vous authentifier avec `docker login`
   - 💡 `docker image push`
-    - 💡 Peutêtre en faire un `npm run publish` ?
+    - 💡 Peut-être en faire un `npm run publish` ?
 
 - Publier le tag sur votre "remote" `origin`.
   - 💡 `git push origin 1.0.0`
 
 ---
 
-## 🎓 "Taguez" et déployez la version 1.0.0
+## 🎓 « Taguez » et déployez la version 1.0.0
 
-On ajoute les nouveau scripts npm
+On ajoute les nouveaux scripts npm.
 
 ```json
 {
@@ -77,9 +77,9 @@ TAG=1.0.0 npm run release
 
 ---
 
-Nous avons déployé manuellement notre première image Docker, avec synchronisation historique git <-> image Docker
+Nous avons déployé manuellement notre première image Docker, en synchronisant l'historique Git et l'image Docker.
 
-=> 🤔 C'était très manuel. Et si on regardait à automatiser tout ça ?
+=> 🤔 C'était très manuel. Et si on automatisait tout ça ?
 
 ---
 
@@ -95,15 +95,15 @@ Continuous Delivery (CD)
 
 ---
 
-## 🤔 Pourquoi la Livraison Continue ?
+## 🤔 Pourquoi la livraison continue ?
 
-- Diminuer les risque liés au déploiement
-- Permettre de récolter des retours utilisateurs plus souvent
-- Rendre l'avancement visible par *tous*
+- Diminuer les risques liés au déploiement.
+- Permettre de récolter plus souvent les retours des personnes qui utilisent le produit.
+- Rendre l'avancement visible à *l'ensemble de l'équipe*.
 
 ---
 
-## Qu'est ce que la Livraison Continue ?
+## Qu'est-ce que la livraison continue ?
 
 - Suite logique de l'intégration continue:
   - Chaque changement est **potentiellement** déployable en production
@@ -119,13 +119,13 @@ La livraison continue est l'exercice de **mettre à disposition automatiquement*
 
 ---
 
-## Livraison Continue avec GitHub Actions
+## Livraison continue avec GitHub Actions
 
-TL;DR; faire en sorte que sur un `git tag` notre Workflow vienne pusher l'image sur le DockerHub
+TL;DR : faire en sorte que, sur un `git tag`, notre workflow pousse l'image sur Docker Hub.
 
 ---
 
-## Prérequis: exécution conditionnelle des jobs
+## Prérequis : exécution conditionnelle des jobs
 
 Il est possible d’exécuter conditionnellement un job ou un step à l'aide du mot clé `if` ([documentation](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsif))
 
@@ -154,9 +154,9 @@ jobs:
 
 ---
 
-## 🎓 Livraison Continue sur le DockerHub
+## 🎓 Livraison continue sur Docker Hub
 
-**But :** Automatiser la publication de l'image dans le DockerHub lorsqu'un tag est poussé sur le dépot
+**But :** automatiser la publication de l'image sur Docker Hub lorsqu'un tag est poussé sur le dépôt.
 
 ---
 
@@ -164,14 +164,14 @@ jobs:
   - Build, Tests et Package
   - Si c'est un tag, alors il faut créer et pousser l'image sur le DockerHub avec `npm run release`
 
-- 💡 Il vaut s'authentifier au DockerHub avant [docker-login](https://github.com/marketplace/actions/docker-login)
-- 💡 Il vous faut aussi trouver la condition a appliquer pour exécuter une étape uniquement sur un push de tag
-- 💡 Ainsi que trouver le tag courant depuis le workflows
+- 💡 Il faut s'authentifier à Docker Hub avec [docker-login](https://github.com/marketplace/actions/docker-login).
+- 💡 Il vous faut aussi trouver la condition à appliquer pour exécuter une étape uniquement lors d'un push de tag.
+- 💡 Il faut également trouver le tag courant depuis le workflow.
   - [La réponse est dans ce workflow](https://github.com/jlevesy/prometheus-elector/blob/main/.github/workflows/ci.yaml)
 
 ---
 
-## ✅ Livraison Continue sur le DockerHub
+## ✅ Livraison continue sur Docker Hub
 
 ```yaml
 {{< snippet src="snippets/ci-docker-push-tag.yml" >}}
@@ -179,20 +179,20 @@ jobs:
 
 ---
 
-## Déploiement Continu
+## Déploiement continu
 
 🇬🇧 Continuous Deployment / "CD"
 
 ---
 
-## 🤔 Qu'est ce que le Déploiement Continu ?
+## 🤔 Qu'est-ce que le déploiement continu ?
 
 - Version "avancée" de la livraison continue:
   - Chaque changement **est** déployé en production, de manière **automatique**
 
 ---
 
-## Continuous Delivery VS Deployment
+## Continuous Delivery vs. Deployment
 
 {{< figure src="/images/continuous-depl-vs-delivery.jpg" width=700 >}}
 
@@ -202,9 +202,9 @@ Source : http://blog.crisp.se/2013/02/05/yassalsundman/continuous-delivery-vs-co
 
 ---
 
-## Bénéfices du Déploiement Continu
+## Bénéfices du déploiement continu
 
-- Rends triviale les procédures de mise en production et de rollback
+- Rend triviales les procédures de mise en production et de retour arrière.
   - Encourage à mettre en production le plus souvent possible
   - Encourage à faire des mises en production incrémentales
 - Limite les risques d'erreur lors de la mise en production
@@ -212,14 +212,14 @@ Source : http://blog.crisp.se/2013/02/05/yassalsundman/continuous-delivery-vs-co
 
 ---
 
-## 🎓 Déploiement Continu sur le DockerHub
+## 🎓 Déploiement continu sur Docker Hub
 
-- **But :** Déployer votre image `vehicle-server` continuellement sur le DockerHub
+- **But :** déployer votre image `vehicle-server` continuellement sur Docker Hub.
 
-- Changez votre workflow de CI de façon à ce que, sur un push sur la branch `main`, les tâches suivantes soient effectuées :
-  - Comme avant: on joue le cycle de vie via make.
-  - SI c'est la branche `main`, alors il faut pousser l'image avec le tag `main` sur le DockerHub
-  - Conservez les autre cas avec les tags
+- Changez votre workflow de CI de façon à ce que, sur un push sur la branche `main`, les tâches suivantes soient effectuées :
+  - Comme avant : on joue le cycle de vie via make.
+  - Si c'est la branche `main`, il faut pousser l'image avec le tag `main` sur Docker Hub.
+  - Conservez les autres cas avec les tags.
 
 ---
 
@@ -232,10 +232,10 @@ Source : http://blog.crisp.se/2013/02/05/yassalsundman/continuous-delivery-vs-co
 
 ## Checkpoint 🎯
 
-- La livraison continue et le déploiement continu étendent les concepts du CI
-- Les 2 sont automatisées, mais un être humain est nécessaire comme déclencheur pour la 1ère
-- Le choix dépends des risques et de la "production"
-- On a vu comment automatiser le déploiement dans GitHub Actions
+- La livraison continue et le déploiement continu étendent les concepts du CI.
+- Les deux sont automatisés, mais un déclenchement humain reste nécessaire pour la première.
+- Le choix dépend des risques et de la "production".
+- On a vu comment automatiser le déploiement dans GitHub Actions.
   - Conditions dans le workflow
   - Gestion de secrets
 

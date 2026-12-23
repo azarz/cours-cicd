@@ -23,24 +23,24 @@ weight = 200
 
 ---
 
-## Dependabot!
+## Dependabot !
 
-* Ajoutez la mise à jour Automatique des Dépendances avec Dépendabot [Docs](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates)
+* Ajoutez la mise à jour automatique des dépendances avec Dependabot [Documentation](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates).
 
 ---
 
 ## Docker Compose
 
-- Mettez en place un fichier docker compose qui lance votre serveur et sa base de données!
+- Mettez en place un fichier Docker Compose qui lance votre serveur et sa base de données !
 
 ---
 
 ## AMA (Ask Me About)
 
-* Infrastructure & Cloud?
-* Monitoring et Observabilité?
-* Open Source?
-* Career ? Remote Work?
-* ...?
+* Infrastructure & Cloud ?
+* Monitoring et observabilité ?
+* Open Source ?
+* Career ? Remote Work ?
+* ... ?
 
 {{% /section %}}

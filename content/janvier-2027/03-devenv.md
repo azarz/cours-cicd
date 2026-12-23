@@ -16,8 +16,8 @@ weight = 40
   - De préférence sous Linux.
   - On peut tenter sous Windows et MacOS
 - Un compte sur [{{< icon familly="brands" name="github" >}} GitHub](https://github.com)
-- On va vous demander de travailler en binôme, commencez à réfléchir avec qui vous souhaitez travailler !
-- Indiquez votre handle GitHub [ici](https://docs.google.com/spreadsheets/d/1MX39fvTSxRyScfsfGtAzUTM-PfVF59Dj4upNJTekWkw/edit?usp=sharing)!
+- On va vous demander de travailler en binôme : commencez à réfléchir avec qui vous souhaitez travailler !
+- Indiquez votre identifiant GitHub [ici](https://docs.google.com/spreadsheets/d/1MX39fvTSxRyScfsfGtAzUTM-PfVF59Dj4upNJTekWkw/edit?usp=sharing) !
 
 ---
 
@@ -54,7 +54,7 @@ Dans le terminal de VSCode, configurez le cache des identifiants pour une heure 
 git config --global credential.helper 'cache --timeout=3600'
 ```
 
-Lors de votre premier `git push` en HTTPS, Git vous demandera votre nom d'utilisateur GitHub, puis un mot de passe : collez le **jeton** à la place du mot de passe. Il est normal que rien ne s'affiche pendant la saisie.
+Lors de votre premier `git push` en HTTPS, Git vous demandera votre nom d'utilisateurice GitHub, puis un mot de passe : collez le **jeton** à la place du mot de passe. Il est normal que rien ne s'affiche pendant la saisie.
 
 Git garde les identifiants en mémoire pendant une heure au maximum, ou jusqu'au redémarrage. Ensuite, il faudra saisir à nouveau le même jeton, tant qu'il n'a pas expiré.
 
@@ -62,14 +62,14 @@ Git garde les identifiants en mémoire pendant une heure au maximum, ou jusqu'au
 
 ### Configurer son identité dans git
 
-Git a besoin de connaitre votre identité pour fonctionner, pour la confiurer il faut jouer les commandes suivantes:
+Git a besoin de connaître votre identité pour fonctionner. Pour la configurer, exécutez les commandes suivantes :
 
 ```
 git config --global user.name "YOUR_NAME"
 git config --global user.email "YOUR_EMAIL"
 ```
 
-💡 Si vous ne souhaitez pas publier votre adresse email, vous pouvez utiliser [l'adresse anomymisée fournie par GitHub](https://github.com/settings/emails)
+💡 Si vous ne souhaitez pas publier votre adresse e-mail, vous pouvez utiliser [l'adresse anonymisée fournie par GitHub](https://github.com/settings/emails).
 
 ---
 
@@ -83,14 +83,14 @@ node -v
 
 Si la commande fonctionne et affiche une version du style `26.x.x`, il n'y a rien à faire.
 
-Si la commande fonctionne mais affiche une version inférieure à 26, mettre à jour Node à l'aide du module `n` :
+Si la commande fonctionne, mais affiche une version inférieure à 26, mettez à jour Node.js à l'aide du module `n` :
 
 ```
 sudo npm install -g n
 sudo n lts
 ```
 
-Si la commande est en erreur installer Node et sa dernière version LTS et avec les commandes suivantes :
+Si la commande échoue, installez Node.js et sa dernière version LTS avec les commandes suivantes :
 
 ```
 sudo apt update
